@@ -1,0 +1,26 @@
+﻿
+@model FutureTechAcademy.Models.FirebaseSignup
+
+<h2>Sign Up</h2>
+
+@using (Html.BeginForm("SignUp", "Accounts", FormMethod.Post))
+{
+    <div>
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.Email)
+    </div>
+
+    <div>
+        <label>Password</label>
+        @Html.PasswordFor(m => m.Password)
+    </div>
+
+    <br />
+
+    <button type="submit">Sign Up</button>
+
+    <div style="color:red">
+        @Html.ValidationSummary()
+    </div>
+}
+

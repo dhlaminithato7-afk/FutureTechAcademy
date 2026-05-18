@@ -1,0 +1,14 @@
+﻿@model FutureTechAcademy.Models.UserDetails
+
+<h2>Login</h2>
+
+@using (Html.BeginForm("AddDetails", "Student", FormMethod.Post))
+{
+    <input type="text" name="name" placeholder="LastName" />
+    <input type="text" name="surname" placeholder="Surname" />
+    <input type="text" name="idnumber" placeholder="Id Number" />
+    <input type="date" name="date_of_birth" placeholder="Date Of Birth" />
+    <button type="submit">Login</button>
+}
+
+@Html.ValidationSummary()

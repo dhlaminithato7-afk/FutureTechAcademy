@@ -1,0 +1,13 @@
+﻿@model FutureTechAcademy.Models.FirebaseLogin
+
+<h2>Login</h2>
+
+@using (Html.BeginForm("Login", "Accounts", FormMethod.Post))
+{
+    <input type="email" name="Email" placeholder="Email" />
+    <input type="password" name="Password" placeholder="Password" />
+
+    <button type="submit">Login</button>
+}
+
+@Html.ValidationSummary()
