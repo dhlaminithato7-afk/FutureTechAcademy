@@ -1,4 +1,4 @@
-﻿using Microsoft.Azure.Cosmos;
+using Microsoft.Azure.Cosmos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,6 +13,7 @@ namespace FutureTechAcademy.Models
     {
         private readonly CosmosClient client;
         private readonly Microsoft.Azure.Cosmos.Container container;
+
         public CosmosDbService()
         {
             var endpoint = ConfigurationManager.AppSettings["CosmosEndpoint"];
@@ -23,9 +24,18 @@ namespace FutureTechAcademy.Models
             client = new CosmosClient(endpoint, key);
             container = client.GetContainer(databaseName, containerName);
         }
+
         public async Task AddItemAsync(UserDetails details)
         {
-            await container.CreateItemAsync(details,new PartitionKey(details.StudentsId));
+            if (string.IsNullOrEmpty(details.Id))
+            {
+                details.Id = Guid.NewGuid().ToString();
+            }
+            if (string.IsNullOrEmpty(details.StudentsId))
+            {
+                details.StudentsId = Guid.NewGuid().ToString();
+            }
+            await container.CreateItemAsync(details, new PartitionKey(details.StudentsId));
         }
 
         public async Task<T> GetItemAsync<T>(string id, string partitionKey)
@@ -33,6 +43,7 @@ namespace FutureTechAcademy.Models
             var response = await container.ReadItemAsync<T>(id, new PartitionKey(partitionKey));
             return response.Resource;
         }
+
         public async Task<List<T>> GetDetailsAsync<T>(string userId)
         {
             var query = new QueryDefinition(
@@ -40,7 +51,6 @@ namespace FutureTechAcademy.Models
                 .WithParameter("@userid", userId);
 
             var iterator = container.GetItemQueryIterator<T>(query);
-
             List<T> results = new List<T>();
 
             while (iterator.HasMoreResults)
@@ -48,7 +58,6 @@ namespace FutureTechAcademy.Models
                 var response = await iterator.ReadNextAsync();
                 results.AddRange(response.ToList());
             }
-
             return results;
         }
     }
