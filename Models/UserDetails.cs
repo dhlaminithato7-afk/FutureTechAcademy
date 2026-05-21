@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +10,10 @@ namespace FutureTechAcademy.Models
     {
         [JsonProperty("id")]
         public string Id { get; set; }
+
+        [JsonProperty("studentsId")]
+        public string StudentsId { get; set; }
+
         public string userid { get; set; }
         public string name { get; set; }
         public string surname { get; set; }
