@@ -25,7 +25,7 @@ namespace FutureTechAcademy.Models
         }
         public async Task AddItemAsync(UserDetails details)
         {
-            await container.CreateItemAsync(details,new PartitionKey(details.Id));
+            await container.CreateItemAsync(details,new PartitionKey(details.StudentsId));
         }
 
         public async Task<T> GetItemAsync<T>(string id, string partitionKey)
